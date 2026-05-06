@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معين — المحكّم الإلكتروني</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  if (window.pdfjsLib) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  }
+</script>
+<style>
+  :root {
+    /* Soft sky / mint palette */
+    --bg: #eef6fb;
+    --bg-deep: #e2eef7;
+    --bg-card: #ffffff;
+    --bg-soft: #f1f8f5;
+
+    --ink: #0f2a3d;
+    --ink-soft: #3d5b73;
+    --ink-faint: #8aa3b8;
+
+    --line: #d8e6ef;
+    --line-strong: #b9d2e1;
+
+    /* Primary blue */
+    --blue: #2f7ec4;
+    --blue-deep: #1e5c96;
+    --blue-soft: #d8eaf6;
+    --blue-ink: #0f3a63;
+
+    /* Light green accent */
+    --green: #5fbf8b;
+    --green-deep: #3a9968;
+    --green-soft: #d8f0e2;
+    --green-ink: #1c5638;
+
+    --danger: #c4564a;
+    --danger-soft: #f6dfdb;
+    --warn: #c98a2b;
+    --warn-soft: #f6e9d2;
+
+    --shadow-sm: 0 1px 2px rgba(15, 42, 61, 0.04), 0 0 0 1px var(--line);
+    --shadow-md: 0 6px 16px rgba(15, 42, 61, 0.06), 0 0 0 1px var(--line);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background:
+      radial-gradient(1200px 600px at 90% -10%, var(--green-soft) 0%, transparent 60%),
+      radial-gradient(1000px 500px at 0% 0%, var(--blue-soft) 0%, transparent 55%),
+      var(--bg);
+    background-attachment: fixed;
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", "Noto Kufi Arabic", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  body { min-height: 100vh; padding: 28px 18px 96px; }
+
+  .shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  /* ========== TOPBAR ========== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 18px 24px;
+    background: var(--bg-card);
+    border-radius: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand-mark {
+    width: 46px; height: 46px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+    color: white;
+    display: grid; place-items: center;
+    font-family: "Noto Kufi Arabic"; font-weight: 800;
+    font-size: 22px; letter-spacing: -0.02em;
+    box-shadow: 0 4px 12px rgba(47, 126, 196, 0.25);
+  }
+  .brand-name {
+    font-family: "Noto Kufi Arabic";
+    font-weight: 700; font-size: 20px;
+    letter-spacing: -0.01em; color: var(--blue-ink);
+  }
+  .brand-sub { font-size: 13px; color: var(--ink-soft); margin-top: 2px; }
+
+  .topbar-meta {
+    display: flex; align-items: center; gap: 14px;
+    font-size: 13px; color: var(--ink-soft);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; background: var(--green-soft);
+    color: var(--green-ink); border-radius: 999px;
+    font-family: "Noto Kufi Arabic"; font-weight: 500;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green-deep); }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: var(--bg-card);
+    border-radius: 18px;
+    padding: 36px 36px 32px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; top: -80px; left: -80px;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, var(--blue-soft) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero > * { position: relative; z-index: 1; }
+
+  .eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; color: var(--blue);
+    text-transform: uppercase; letter-spacing: 0.14em;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: "Noto Kufi Arabic";
+    font-weight: 700; font-size: 32px;
+    line-height: 1.3; letter-spacing: -0.02em;
+    margin-bottom: 12px; text-wrap: pretty;
+    color: var(--blue-ink);
+  }
+  h1 .ink-soft { color: var(--ink-soft); font-weight: 500; }
+
+  p.lede {
+    color: var(--ink-soft); font-size: 15px;
+    line-height: 1.8; text-wrap: pretty;
+    max-width: 65ch;
+  }
+
+  .context-strip {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line-strong);
+  }
+  @media (max-width: 720px) { .context-strip { grid-template-columns: repeat(2, 1fr); } }
+  .ctx-item dt {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px; color: var(--ink-faint);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .ctx-item dd {
+    font-family: "Noto Kufi Arabic";
+    font-weight: 600; font-size: 14px;
+    color: var(--ink);
+  }
+
+  /* ========== STEP HEADERS ========== */
+  .step-header {
+    display: flex; align-items: center; gap: 14px;
+    padding: 0 6px; margin-top: 10px;
+  }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--blue); color: white;
+    display: grid; place-items: center;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px; font-weight: 600;
+  }
+  .step-title {
+    font-family: "Noto Kufi Arabic";
+    font-weight: 700; font-size: 18px;
+    color: var(--blue-ink);
+    letter-spacing: -0.01em;
+  }
+  .step-sub {
+    font-size: 13px; color: var(--ink-soft);
+    margin-right: auto;
+  }
+
+  /* ========== CARD ========== */
+  .card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  /* ========== INPUT ========== */
+  .input-pane { padding: 24px; }
+
+  .file-drop {
+    border: 2px dashed var(--line-strong);
+    border-radius: 14px;
+    padding: 38px 24px;
+    text-align: center;
+    cursor: pointer;
+    background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-card) 100%);
+    transition: all 0.18s ease;
+  }
+  .file-drop:hover, .file-drop.drag {
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    transform: translateY(-1px);
+  }
+  .file-drop-icon {
+    width: 56px; height: 56px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--blue-soft);
+    color: var(--blue);
+    display: grid; place-items: center;
+    font-size: 24px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 600;
+  }
+  .file-drop-text {
+    font-family: "Noto Kufi Arabic";
+    font-weight: 600; font-size: 15px;
+    color: var(--blue-ink);
+    margin-bottom: 6px;
+  }
+  .file-drop-hint {
+    font-size: 12.5px; color: var(--ink-soft);
+  }
+
+  .file-list {
+    margin-top: 14px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .file-chip {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px;
+    background: var(--green-soft);
+    color: var(--green-ink);
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .file-chip .name {
+    font-family: "Noto Kufi Arabic"; font-weight: 500;
+    color: var(--ink);
+  }
+  .file-chip .size {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; color: var(--ink-soft);
+  }
+  .file-chip .x {
+    margin-right: auto; background: none; border: none; cursor: pointer;
+    color: var(--ink-soft); font-size: 18px; padding: 0 4px;
+    line-height: 1;
+  }
+  .file-chip .x:hover { color: var(--danger); }
+
+  .meta-fields {
+    padding: 20px 24px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-soft);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  @media (max-width: 600px) { .meta-fields { grid-template-columns: 1fr; } }
+  .meta-fields label {
+    display: block; font-size: 12px;
+    font-family: "Noto Kufi Arabic"; font-weight: 500;
+    color: var(--ink-soft); margin-bottom: 6px;
+  }
+  .meta-fields input {
+    width: 100%; padding: 10px 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-family: inherit; font-size: 14px;
+    color: var(--ink);
+  }
+  .meta-fields input:focus { outline: none; border-color: var(--blue); }
+
+  /* ========== ACTIONS ========== */
+  .actions {
+    display: flex; align-items: center; gap: 12px;
+    padding: 0 6px; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px;
+    background: var(--blue); color: white;
+    border: none; border-radius: 12px;
+    font-family: "Noto Kufi Arabic";
+    font-weight: 600; font-size: 14px;
+    cursor: pointer;
+    transition: all 0.15s;
+    box-shadow: 0 4px 10px rgba(47, 126, 196, 0.20);
+  }
+  .btn:hover:not(:disabled) {
+    background: var(--blue-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(47, 126, 196, 0.28);
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--green-deep) 100%);
+  }
+
+  .btn-secondary {
+    background: var(--bg-card);
+    color: var(--blue-ink);
+    border: 1px solid var(--line-strong);
+    box-shadow: none;
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--blue-soft);
+    border-color: var(--blue);
+  }
+
+  .btn .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .slim-help {
+    font-size: 12.5px; color: var(--ink-soft);
+    line-height: 1.6;
+    padding: 10px 14px;
+    background: var(--bg-soft);
+    border-radius: 10px;
+    border-right: 3px solid var(--green);
+    margin-right: auto;
+  }
+
+  /* ========== JUDGE PANEL ========== */
+  .judge-card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .judge-head {
+    padding: 20px 24px;
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue) 60%, var(--green) 130%);
+    color: white;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .judge-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.18);
+    display: grid; place-items: center;
+    font-family: "Noto Kufi Arabic"; font-weight: 700;
+    font-size: 16px;
+  }
+  .judge-name {
+    font-family: "Noto Kufi Arabic"; font-weight: 700;
+    font-size: 17px; letter-spacing: -0.01em;
+  }
+  .judge-role { font-size: 12.5px; color: rgba(255,255,255,0.78); }
+  .judge-status {
+    margin-right: auto;
+    font-size: 12px;
+    font-family: "JetBrains Mono", monospace;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.15);
+  }
+  .judge-status.live { background: rgba(95, 191, 139, 0.4); }
+
+  .judge-body {
+    padding: 22px 24px;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+
+  /* ========== CRITERION ========== */
+  .criterion {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    background: var(--bg-card);
+    transition: border-color 0.15s;
+  }
+  .criterion:hover { border-color: var(--blue-soft); }
+  .criterion-head {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; gap: 12px;
+    margin-bottom: 8px;
+  }
+  .criterion-num {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px; color: var(--blue);
+    margin-left: 8px; font-weight: 500;
+  }
+  .criterion-name {
+    font-family: "Noto Kufi Arabic";
+    font-weight: 600; font-size: 14.5px;
+    color: var(--ink);
+  }
+
+  .score-pill {
+    display: inline-flex; align-items: baseline; gap: 2px;
+    padding: 5px 12px; border-radius: 999px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 13px; font-weight: 500;
+    background: var(--bg-deep); color: var(--ink-soft);
+    flex-shrink: 0;
+  }
+  .score-pill .num { font-size: 16px; font-weight: 700; color: var(--ink); }
+  .score-pill.s3 { background: var(--green-soft); color: var(--green-ink); }
+  .score-pill.s3 .num { color: var(--green-ink); }
+  .score-pill.s2 { background: var(--blue-soft); color: var(--blue-ink); }
+  .score-pill.s2 .num { color: var(--blue-ink); }
+  .score-pill.s1 { background: var(--warn-soft); color: var(--warn); }
+  .score-pill.s1 .num { color: var(--warn); }
+  .score-pill.s0 { background: var(--danger-soft); color: var(--danger); }
+  .score-pill.s0 .num { color: var(--danger); }
+
+  .criterion-justification {
+    font-size: 13.5px; line-height: 1.8;
+    color: var(--ink-soft); text-wrap: pretty;
+  }
+  .criterion-empty {
+    font-size: 13px; color: var(--ink-faint);
+    font-style: italic;
+  }
+
+  /* ========== SUMMARY ========== */
+  .summary {
+    border-top: 1px dashed var(--line-strong);
+    padding-top: 16px; margin-top: 6px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .summary-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  .summary-label {
+    font-family: "Noto Kufi Arabic";
+    font-weight: 500; font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .total-pill {
+    padding: 8px 18px;
+    background: linear-gradient(135deg, var(--blue) 0%, var(--green) 100%);
+    color: white; border-radius: 999px;
+    font-family: "JetBrains Mono", monospace;
+    font-weight: 700; font-size: 15px;
+    box-shadow: 0 4px 10px rgba(47,126,196,0.20);
+  }
+
+  .outcome-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 999px;
+    font-size: 12.5px;
+    font-family: "Noto Kufi Arabic"; font-weight: 600;
+    background: var(--bg-deep); color: var(--ink-soft);
+  }
+  .outcome-pill.met { background: var(--green-soft); color: var(--green-ink); }
+  .outcome-pill.partial { background: var(--blue-soft); color: var(--blue-ink); }
+  .outcome-pill.not-met { background: var(--danger-soft); color: var(--danger); }
+
+  .feedback-box {
+    background: linear-gradient(180deg, var(--green-soft) 0%, var(--bg-soft) 100%);
+    border-radius: 12px;
+    padding: 16px 18px;
+    font-size: 13.5px; line-height: 1.85;
+    color: var(--ink); text-wrap: pretty;
+    border-right: 4px solid var(--green);
+  }
+  .feedback-box.empty {
+    color: var(--ink-faint);
+    font-style: italic;
+    background: var(--bg-soft);
+    border-right-color: var(--line-strong);
+  }
+
+  /* ========== EXPORT ========== */
+  .export-bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 16px 22px;
+    background: var(--bg-card);
+    border-radius: 14px;
+    box-shadow: var(--shadow-sm);
+    flex-wrap: wrap;
+  }
+  .export-bar p {
+    font-size: 13px; color: var(--ink-soft);
+    margin-right: auto;
+  }
+
+  /* ========== TOAST ========== */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--blue-ink); color: white;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-family: "Noto Kufi Arabic"; font-size: 14px;
+    box-shadow: 0 12px 28px rgba(15, 42, 61, 0.25);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 100;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+  .toast.error { background: var(--danger); }
+
+  /* ========== HOWTO ========== */
+  details.howto {
+    background: var(--bg-card);
+    border-radius: 14px;
+    padding: 14px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  details.howto summary {
+    cursor: pointer;
+    font-family: "Noto Kufi Arabic"; font-weight: 600;
+    font-size: 14px; color: var(--blue-ink);
+    list-style: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  details.howto summary::after {
+    content: "+"; margin-right: auto;
+    font-family: "JetBrains Mono", monospace;
+    color: var(--blue);
+  }
+  details.howto[open] summary::after { content: "−"; }
+  details.howto .howto-body {
+    padding-top: 14px; margin-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 13.5px; line-height: 1.85;
+    color: var(--ink-soft);
+  }
+  details.howto ol {
+    padding-right: 22px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .topbar, .actions, .export-bar, .step-header, details.howto, .file-drop, .meta-fields { display: none !important; }
+    .judge-card, .hero { box-shadow: none; border: 1px solid var(--line); break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">م</div>
+      <div>
+        <div class="brand-name">معين</div>
+        <div class="brand-sub">المُحكِّم الإلكتروني · مقرر توعية المجتمع بذوي الإعاقة</div>
+      </div>
+    </div>
+    <div class="topbar-meta">
+      <span class="pill"><span class="dot"></span> معين جاهز</span>
+      <span>الإصدار 0.3</span>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">أداة تقييم أكاديمي</div>
+    <h1>معين <span class="ink-soft">— مساعدك الذكي لتحكيم مشاريع التوعية بالإعاقة وفق روبيك المقرر.</span></h1>
+    <p class="lede">ارفع عمل الطالب/ـة، واترك معين يقيّم وفق المعايير الخمسة المعتمدة، ويعطي درجات ومبررات أكاديمية وتغذية راجعة بنّاءة. التقييم استرشادي ويظل القرار النهائي للمحكّم البشري.</p>
+    <dl class="context-strip">
+      <div class="ctx-item"><dt>المقرر</dt><dd>توعية المجتمع بذوي الإعاقة</dd></div>
+      <div class="ctx-item"><dt>المستوى</dt><dd>الثاني · بكالوريوس</dd></div>
+      <div class="ctx-item"><dt>المعايير</dt><dd>5 × 3 = 15 درجة</dd></div>
+      <div class="ctx-item"><dt>المخرجات</dt><dd>3.1 · 3.2</dd></div>
+    </dl>
+  </section>
+
+  <details class="howto">
+    <summary>كيف تستخدم معين؟</summary>
+    <div class="howto-body">
+      <ol>
+        <li>ارفع ملفات عمل الطالب/ـة (صور، PDF، أو ملفات نصية) في الخطوة الأولى.</li>
+        <li>أدخل رقم الطالب الاختياري.</li>
+        <li>اضغط "شغّل معين" — سيُعطيك التقييم درجات ومبررات لكل معيار من المعايير الخمسة.</li>
+        <li>راجع نتائج التقييم وحكم المخرجات والتغذية الراجعة.</li>
+        <li>صدّر النتائج كـ CSV أو نسخة نصية أو طباعة PDF.</li>
+      </ol>
+    </div>
+  </details>
+
+  <!-- STEP 1 -->
+  <div class="step-header">
+    <div class="step-num">1</div>
+    <div class="step-title">عمل الطالب/ـة</div>
+    <div class="step-sub">ارفع المنتج الرقمي للتقييم</div>
+  </div>
+
+  <div class="card">
+    <div class="input-pane">
+      <div class="file-drop" id="fileDrop">
+        <div class="file-drop-icon">↑</div>
+        <div class="file-drop-text">اسحب ملفات عمل الطالب/ـة هنا أو اضغط للاختيار</div>
+        <div class="file-drop-hint">صور (PNG / JPG)، ملفات PDF، أو ملفات نصية · حتى 10 ميجابايت</div>
+        <input type="file" id="fileInput" multiple accept="image/*,.pdf,.txt" hidden>
+      </div>
+      <div class="file-list" id="fileList"></div>
+    </div>
+    <div class="meta-fields" style="grid-template-columns: 1fr;">
+      <div>
+        <label for="studentId">رقم الطالب/ـة (اختياري)</label>
+        <input type="text" id="studentId" placeholder="مثال: 442012345">
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-primary" id="runBtn">
+      <span>شغّل معين</span>
+      <span style="font-family:'JetBrains Mono',monospace; opacity:0.85;">→</span>
+    </button>
+    <button class="btn btn-secondary" id="resetBtn">إعادة تعيين</button>
+    <span class="slim-help">يستخدم معين نموذج Claude Haiku · لا تُحفظ أعمال الطلاب على أي خادم.</span>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-header">
+    <div class="step-num">2</div>
+    <div class="step-title">نتيجة تقييم معين</div>
+    <div class="step-sub">الدرجات والمبررات وفق الروبيك الأكاديمي</div>
+  </div>
+
+  <div class="judge-card">
+    <div class="judge-head">
+      <div class="judge-icon">م</div>
+      <div>
+        <div class="judge-name">معين</div>
+        <div class="judge-role">المحكّم الإلكتروني · يلتزم بالروبيك</div>
+      </div>
+      <span class="judge-status" id="aiStatus">في الانتظار</span>
+    </div>
+    <div class="judge-body" id="aiBody"></div>
+  </div>
+
+  <!-- EXPORT -->
+  <div class="export-bar">
+    <p>عند اكتمال التقييم يمكنك تصدير الجدول النهائي بشكله الإلزامي.</p>
+    <button class="btn btn-secondary" id="exportCsvBtn">CSV</button>
+    <button class="btn btn-secondary" id="exportTxtBtn">نسخ كنص</button>
+    <button class="btn btn-primary" id="exportPdfBtn">طباعة / PDF</button>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const CRITERIA = [
+  { id: 'sources',  name: 'جودة المصادر التعليمية' },
+  { id: 'content',  name: 'جودة المحتوى التوعوي' },
+  { id: 'language', name: 'اللغة والأسلوب الإنساني' },
+  { id: 'design',   name: 'جودة التصميم الرقمي' },
+  { id: 'ethics',   name: 'الالتزام المهني والأخلاقي والعمل الجماعي' }
+];
+
+const state = {
+  ai: { scores: {}, justifications: {}, feedback: '', outcome31: null, outcome32: null }
+};
+
+/* ============ FILE HANDLING ============ */
+const fileDrop = document.getElementById('fileDrop');
+const fileInput = document.getElementById('fileInput');
+const fileList = document.getElementById('fileList');
+let uploadedFiles = [];
+
+fileDrop.addEventListener('click', () => fileInput.click());
+fileDrop.addEventListener('dragover', e => { e.preventDefault(); fileDrop.classList.add('drag'); });
+fileDrop.addEventListener('dragleave', () => fileDrop.classList.remove('drag'));
+fileDrop.addEventListener('drop', e => {
+  e.preventDefault();
+  fileDrop.classList.remove('drag');
+  handleFiles(e.dataTransfer.files);
+});
+fileInput.addEventListener('change', e => handleFiles(e.target.files));
+
+function handleFiles(files) {
+  for (const f of files) uploadedFiles.push(f);
+  renderFileList();
+}
+
+function renderFileList() {
+  fileList.innerHTML = '';
+  uploadedFiles.forEach((f, i) => {
+    const chip = document.createElement('div');
+    chip.className = 'file-chip';
+    chip.innerHTML = `
+      <span style="font-size:16px;">📄</span>
+      <span class="name">${f.name}</span>
+      <span class="size">${(f.size/1024).toFixed(0)} KB</span>
+      <button class="x" data-i="${i}" aria-label="حذف">×</button>
+    `;
+    fileList.appendChild(chip);
+  });
+  fileList.querySelectorAll('.x').forEach(b => b.addEventListener('click', e => {
+    uploadedFiles.splice(+e.currentTarget.dataset.i, 1);
+    renderFileList();
+  }));
+}
+
+/* ============ RENDER ============ */
+function renderAI() {
+  const body = document.getElementById('aiBody');
+  body.innerHTML = '';
+  CRITERIA.forEach((c, i) => {
+    const score = state.ai.scores[c.id];
+    const just = state.ai.justifications[c.id];
+    const has = score !== undefined;
+    const div = document.createElement('div');
+    div.className = 'criterion';
+    div.innerHTML = `
+      <div class="criterion-head">
+        <div>
+          <span class="criterion-num">0${i+1}</span>
+          <span class="criterion-name">${c.name}</span>
+        </div>
+        ${has
+          ? `<span class="score-pill s${score}"><span class="num">${score}</span><span>/3</span></span>`
+          : `<span class="score-pill"><span class="num">—</span><span>/3</span></span>`}
+      </div>
+      ${has
+        ? `<div class="criterion-justification">${just || ''}</div>`
+        : `<div class="criterion-empty">سيظهر التقييم بعد تشغيل معين.</div>`}
+    `;
+    body.appendChild(div);
+  });
+
+  const total = CRITERIA.reduce((s, c) => s + (state.ai.scores[c.id] || 0), 0);
+  const hasAny = CRITERIA.some(c => state.ai.scores[c.id] !== undefined);
+  const summary = document.createElement('div');
+  summary.className = 'summary';
+  summary.innerHTML = `
+    <div class="summary-row">
+      <span class="summary-label">الدرجة الكلية</span>
+      <span class="total-pill">${hasAny ? total : '—'} / 15</span>
+    </div>
+    <div class="summary-row">
+      <span class="summary-label">تحقق المخرج 3.1 (التواصل وإعداد المنتجات الرقمية)</span>
+      ${renderOutcomePill(state.ai.outcome31)}
+    </div>
+    <div class="summary-row">
+      <span class="summary-label">تحقق المخرج 3.2 (الأخلاقيات المهنية)</span>
+      ${renderOutcomePill(state.ai.outcome32)}
+    </div>
+    <div>
+      <div class="summary-label" style="margin-bottom:10px;">تغذية راجعة لتحسين العمل</div>
+      <div class="feedback-box ${state.ai.feedback ? '' : 'empty'}">
+        ${state.ai.feedback || 'تظهر هنا التغذية الراجعة بعد تشغيل معين.'}
+      </div>
+    </div>
+  `;
+  body.appendChild(summary);
+}
+
+function renderOutcomePill(value) {
+  if (!value) return `<span class="outcome-pill">— لم يُحدَّد</span>`;
+  const map = { met: ['met', 'تحقق'], partial: ['partial', 'تحقق جزئياً'], 'not-met': ['not-met', 'لم يتحقق'] };
+  const [cls, label] = map[value] || ['', value];
+  return `<span class="outcome-pill ${cls}">${label}</span>`;
+}
+
+/* ============ AI ============ */
+const SYSTEM_PROMPT = `أنت معين — مُحكِّم أكاديمي إلكتروني وأستاذ جامعي متخصص في التربية الخاصة. ستقوم بتقييم عمل طالب/طالبة في مقرر "توعية المجتمع بذوي الإعاقة" (مستوى ثانٍ، بكالوريوس تربية خاصة) وفق روبيك من 5 معايير، كل معيار من 0 إلى 3.
+
+سلم الدرجات:
+3 = ممتاز · 2 = جيد · 1 = مقبول · 0 = ضعيف
+
+المعايير:
+1. sources — جودة المصادر التعليمية: مراجع موثوقة، ارتباطها بالمحتوى، حداثتها، توظيفها العلمي.
+2. content — جودة المحتوى التوعوي: دقة المعلومات، وضوح الرسالة، مناسبة الجمهور، تجنب التعميم، إبراز الجوانب التربوية والحقوقية.
+3. language — اللغة والأسلوب الإنساني: سلامة العربية، خلو الأخطاء، وضوح الأسلوب، لغة الشخص أولاً، تجنب الوصم.
+4. design — جودة التصميم الرقمي: تناسق الألوان، وضوح الخطوط، تنظيم العناصر، مناسبة الفئة.
+5. ethics — الالتزام المهني والأخلاقي والعمل الجماعي: احترام الكرامة، تجنب الصور المسيئة، أثر التعاون، الموضوعية، مراعاة الخصوصية.
+
+ضوابط:
+- استخدم لغة عربية واضحة وبنّاءة، مناسبة لطالب مستوى ثانٍ.
+- لا تستخدم عبارات قاسية. استبدلها بصياغات تربوية ("يحتاج إلى مزيد من الدعم"، "يمكن تحسينه من خلال").
+- لا تمنح 3 إلا إذا كان التحقق واضحاً ومتكاملاً.
+- لا تمنح 0 إلا إذا غاب المعيار تماماً.
+- إذا لم تكن الأدلة كافية، اذكر في المبرر: "لا توجد أدلة كافية في العمل المرفق للحكم بدقة على هذا الجانب، لذلك مُنحت الدرجة بناءً على المؤشرات الظاهرة فقط".
+
+مخرجات التعلم:
+- 3.1: التواصل مع الفريق لإعداد عروض ومنتجات رقمية للتوعية.
+- 3.2: الالتزام بالأخلاقيات المهنية.
+
+أعد ردك حصرياً بصيغة JSON صالحة بدون أي نص خارجها بهذا الشكل تماماً:
+{
+  "scores": { "sources": N, "content": N, "language": N, "design": N, "ethics": N },
+  "justifications": {
+    "sources": "...", "content": "...", "language": "...", "design": "...", "ethics": "..."
+  },
+  "outcome31": "met" | "partial" | "not-met",
+  "outcome32": "met" | "partial" | "not-met",
+  "feedback": "تغذية راجعة من 3-5 جمل تربوية بنّاءة."
+}`;
+
+async function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.split(',')[1]);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function runAI() {
+  if (uploadedFiles.length === 0) {
+    showToast('الرجاء رفع ملف عمل الطالب/ـة أولاً.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('runBtn');
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span><span>معين يعمل…</span>`;
+  const status = document.getElementById('aiStatus');
+  status.textContent = 'معين يقرأ ويحكم…';
+  status.classList.add('live');
+
+  let textPart = '— عمل الطالب/ـة المراد تقييمه —\n\n';
+  const studentId = document.getElementById('studentId').value.trim();
+  if (studentId) textPart += `(رقم الطالب: ${studentId})\n`;
+
+  const imageFiles = uploadedFiles.filter(f => f.type.startsWith('image/'));
+  const textFiles = uploadedFiles.filter(f => f.type === 'text/plain');
+  const pdfFiles = uploadedFiles.filter(f => f.type === 'application/pdf' || /\.pdf$/i.test(f.name));
+
+  for (const tf of textFiles) {
+    const txt = await tf.text();
+    textPart += `\n\n— محتوى ملف ${tf.name} —\n${txt}`;
+  }
+
+  // Convert PDFs: extract text + render pages as images
+  const pdfImages = [];
+  for (const pdfFile of pdfFiles) {
+    try {
+      status.textContent = `معين يستخرج ${pdfFile.name}…`;
+      const buf = await pdfFile.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      const maxPages = Math.min(pdf.numPages, 8);
+      let pdfText = '';
+      for (let i = 1; i <= maxPages; i++) {
+        const page = await pdf.getPage(i);
+        // text
+        const tc = await page.getTextContent();
+        const pageText = tc.items.map(it => it.str).join(' ');
+        if (pageText.trim()) pdfText += `\n[صفحة ${i}] ${pageText}\n`;
+        // image
+        const viewport = page.getViewport({ scale: 1.4 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width; canvas.height = viewport.height;
+        const ctx = canvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+        pdfImages.push({ data: dataUrl.split(',')[1], mediaType: 'image/jpeg' });
+      }
+      if (pdfText.trim()) {
+        textPart += `\n\n— نص مستخرج من ${pdfFile.name} —\n${pdfText}`;
+      }
+    } catch (e) {
+      console.error('PDF parse error:', e);
+      textPart += `\n\n(تعذّر استخراج محتوى ${pdfFile.name})`;
+    }
+  }
+
+  textPart += '\n\nالرجاء تقييم العمل بصيغة JSON فقط كما هو محدد.';
+
+  let userContent;
+  const hasMedia = imageFiles.length > 0 || pdfImages.length > 0;
+  if (hasMedia) {
+    userContent = [];
+    for (const img of imageFiles) {
+      const b64 = await fileToBase64(img);
+      userContent.push({
+        type: 'image',
+        source: { type: 'base64', media_type: img.type, data: b64 }
+      });
+    }
+    for (const pImg of pdfImages) {
+      userContent.push({
+        type: 'image',
+        source: { type: 'base64', media_type: pImg.mediaType, data: pImg.data }
+      });
+    }
+    userContent.push({ type: 'text', text: textPart });
+  } else {
+    userContent = textPart;
+  }
+
+  try {
+    const response = await window.claude.complete({
+      messages: [{ role: 'user', content: userContent }],
+      system: SYSTEM_PROMPT
+    });
+
+    let parsed;
+    let lastError = '';
+    const tryParse = (s) => { try { return JSON.parse(s); } catch (e) { lastError = e.message; return null; } };
+
+    parsed = tryParse(response);
+    if (!parsed) {
+      const fenced = response.match(/```(?:json)?\s*([\s\S]*?)```/);
+      if (fenced) parsed = tryParse(fenced[1].trim());
+    }
+    if (!parsed) {
+      const first = response.indexOf('{');
+      const last = response.lastIndexOf('}');
+      if (first !== -1 && last !== -1 && last > first) {
+        parsed = tryParse(response.substring(first, last + 1));
+      }
+    }
+    if (!parsed) {
+      const first = response.indexOf('{');
+      const last = response.lastIndexOf('}');
+      if (first !== -1 && last !== -1) {
+        const cleaned = response.substring(first, last + 1)
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/,(\s*[}\]])/g, '$1');
+        parsed = tryParse(cleaned);
+      }
+    }
+    if (!parsed) {
+      console.error('Raw response from معين:', response);
+      throw new Error('تعذّر قراءة استجابة معين كـ JSON. السبب: ' + lastError);
+    }
+
+    state.ai.scores = parsed.scores || {};
+    state.ai.justifications = parsed.justifications || {};
+    state.ai.outcome31 = parsed.outcome31 || null;
+    state.ai.outcome32 = parsed.outcome32 || null;
+    state.ai.feedback = parsed.feedback || '';
+
+    status.textContent = 'انتهى التقييم';
+    status.classList.remove('live');
+    renderAI();
+    showToast('انتهى معين من التقييم. راجع النتائج أدناه.');
+  } catch (err) {
+    console.error(err);
+    status.textContent = 'خطأ';
+    status.classList.remove('live');
+    showToast(err.message || 'حدث خطأ. حاول مجدداً.', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = `<span>شغّل معين</span><span style="font-family:'JetBrains Mono',monospace; opacity:0.85;">→</span>`;
+  }
+}
+
+/* ============ EXPORT ============ */
+function csvEscape(s) {
+  if (!s) return '';
+  if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  return s;
+}
+function outcomeLabel(v) {
+  if (!v) return '—';
+  return { met: 'تحقق', partial: 'تحقق جزئياً', 'not-met': 'لم يتحقق' }[v] || '—';
+}
+function totalScore() {
+  const filled = CRITERIA.filter(c => state.ai.scores[c.id] !== undefined);
+  return { total: filled.reduce((s, c) => s + state.ai.scores[c.id], 0), has: filled.length === CRITERIA.length };
+}
+
+function exportCSV() {
+  const t = totalScore();
+  const lines = [];
+  lines.push(['الدرجة', 'المبرر'].join(','));
+  CRITERIA.forEach(c => {
+    const s = state.ai.scores[c.id];
+    const label = `${c.name}: ${s !== undefined ? s + '/3' : '—'}`;
+    lines.push([csvEscape(label), csvEscape(state.ai.justifications[c.id] || '')].join(','));
+  });
+  lines.push([csvEscape(`الدرجة الكلية: ${t.has ? t.total + '/15' : '—'}`), ''].join(','));
+  lines.push([csvEscape(`تحقق المخرج 3.1: ${outcomeLabel(state.ai.outcome31)}`), ''].join(','));
+  lines.push([csvEscape(`تحقق المخرج 3.2: ${outcomeLabel(state.ai.outcome32)}`), ''].join(','));
+  lines.push([csvEscape('تغذية راجعة لتحسين العمل'), csvEscape(state.ai.feedback || '')].join(','));
+
+  const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'تقييم_معين_' + (document.getElementById('studentId').value || 'طالب') + '.csv';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportTxt() {
+  const t = totalScore();
+  let txt = '— تقييم معين (الجدول النهائي) —\n\n';
+  txt += 'الدرجة | المبرر\n';
+  txt += '─'.repeat(40) + '\n';
+  CRITERIA.forEach(c => {
+    const s = state.ai.scores[c.id];
+    txt += `${c.name}: ${s !== undefined ? s + '/3' : '—'}\n`;
+    txt += (state.ai.justifications[c.id] || '') + '\n\n';
+  });
+  txt += `الدرجة الكلية: ${t.has ? t.total + '/15' : '—'}\n\n`;
+  txt += `تحقق مخرج التعلم 3.1: ${outcomeLabel(state.ai.outcome31)}\n`;
+  txt += `تحقق مخرج التعلم 3.2: ${outcomeLabel(state.ai.outcome32)}\n\n`;
+  txt += `تغذية راجعة لتحسين العمل:\n${state.ai.feedback || ''}\n`;
+
+  navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ الجدول النهائي إلى الحافظة.'));
+}
+
+function exportPDF() { window.print(); }
+
+/* ============ EVENTS ============ */
+document.getElementById('runBtn').addEventListener('click', runAI);
+document.getElementById('resetBtn').addEventListener('click', () => {
+  if (!confirm('هل تريد إعادة تعيين كل البيانات؟')) return;
+  state.ai = { scores: {}, justifications: {}, feedback: '', outcome31: null, outcome32: null };
+  document.getElementById('studentId').value = '';
+  uploadedFiles = [];
+  renderFileList();
+  document.getElementById('aiStatus').textContent = 'في الانتظار';
+  document.getElementById('aiStatus').classList.remove('live');
+  renderAI();
+});
+document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
+document.getElementById('exportTxtBtn').addEventListener('click', exportTxt);
+document.getElementById('exportPdfBtn').addEventListener('click', exportPDF);
+
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (type === 'error' ? ' error' : '');
+  setTimeout(() => t.className = 'toast' + (type === 'error' ? ' error' : ''), 3500);
+}
+
+renderAI();
+</script>
+</body>
+</html>
